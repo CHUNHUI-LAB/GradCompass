@@ -57,8 +57,8 @@
     },
     {
       "path": "affiliations.html",
-      "bytes": 2360,
-      "sha256": "15ed1f14a44f1dfda99f6009a0c5e8d173de815539a694a99cebeb6ce18f5bf0"
+      "bytes": 3873,
+      "sha256": "7695b4e41f923f00918fa06ae6411a65d4c2d3aac387c5db3151e37e2942a529"
     },
     {
       "path": "assets/advisor-cards.js",
@@ -77,13 +77,13 @@
     },
     {
       "path": "assets/affiliations.css",
-      "bytes": 2498,
-      "sha256": "4c03c3236d5160db01bf40bb80d641f3ca5dd1ab985fec882bd642a2865fa249"
+      "bytes": 2988,
+      "sha256": "30bfa0379e54301b8fe7f815a1e2033931f32f04b62389b161aa358017c1cff5"
     },
     {
       "path": "assets/affiliations.js",
-      "bytes": 2731,
-      "sha256": "36ad295ce142358f2e7ad1a9d2f07a777548ca82e7a80c52a7da7cd0989b79d8"
+      "bytes": 5027,
+      "sha256": "038c038d3c19aa855759295fbac4572b76b4811761f895d838a2ff25d7479402"
     },
     {
       "path": "assets/app.js",
@@ -169,6 +169,11 @@
       "path": "assets/style.css",
       "bytes": 55163,
       "sha256": "8195f130379d80cae4667e64afdbfebe4025ebd329e480c647e55418414ed3ad"
+    },
+    {
+      "path": "assets/team-recruitment.js",
+      "bytes": 5060,
+      "sha256": "d683cf4f00eb0798b5d6d94165e74c3e59a01fca690dccf695b73137d6113d49"
     },
     {
       "path": "audits/985-bit-20261105.json",
@@ -842,8 +847,8 @@
     },
     {
       "path": "scripts/freeze.py",
-      "bytes": 24154,
-      "sha256": "b9d5c054cf86e5eca40ed7f10bd9c1f7a084d6016771975ee889a37707590a23"
+      "bytes": 24217,
+      "sha256": "8f9c4239f6b7aedbcc39fa7f972765ef0429cfbe37fad739d6e45d62dc5a52a8"
     },
     {
       "path": "scripts/public-counts.mjs",
@@ -2149,6 +2154,11 @@
       "path": "tests/sysu-expansion-20261118.test.mjs",
       "bytes": 5205,
       "sha256": "16e406a0475f809c0c26980bbc2f7b553971d68d3575286e99def6b09fbfce48"
+    },
+    {
+      "path": "tests/team-recruitment.test.mjs",
+      "bytes": 1452,
+      "sha256": "70cb86c4fa0f69263196a0eedaf4256781a647c537e8994ff6b412bd2cb89b56"
     },
     {
       "path": "tests/tenured-professor-rank-20261117.test.mjs",

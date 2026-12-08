@@ -8,8 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>导师归属核验试点 · GradCompass</title>
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-<link rel="stylesheet" href="./assets/affiliations.css?v=4c03c3236d51">
-<script type="module" src="./assets/affiliations.js?v=36ad295ce142"></script>
+<link rel="stylesheet" href="./assets/affiliations.css?v=30bfa0379e54">
+<script type="module" src="./assets/affiliations.js?v=038c038d3c19"></script>
 </head>
 <body>
 <header class="top"><a href="./index.html#advisors">← 返回 GradCompass 导师库</a><span>更新至 2026-11-27</span></header>
@@ -20,6 +20,7 @@
     <p>仅整理本批核过的公开归属。学校、主聘学院与明确的研究或招生团队是三种不同关系；双聘、所在实验室和论文合著单独注明。院系公布的招生团队与个人小课题组也分开记录。年度分组只显示在有明确年份的名单中具名的导师。</p>
     <p class="boundary">同团队不等于共同指导、共享名额或同一报考入口。未确认不等于不存在；本页不计入主目录招生统计。</p>
   </div>
+  <p class="view-switch"><a href="#team-recruitment">查看招生线索并导出 CSV ↓</a></p>
   <div class="controls">
     <label>查看维度
       <select id="group-mode">
@@ -36,6 +37,31 @@
   <p id="status" role="status">正在载入核验记录…</p>
   <noscript><p>分组需要启用 JavaScript。<a href="./audits/advisor-affiliations-20261123.md">查看文字核验记录</a>。</p></noscript>
   <div id="groups"></div>
+  <section class="bucket" id="team-recruitment" aria-labelledby="recruit-heading">
+    <div class="bucket-head"><h2 id="recruit-heading">学校与课题组招生线索</h2></div>
+    <p class="boundary">首批仅收录已核对的公开线索，非全量名单。公开招募不等于学校正式网报已开放或仍有名额；“导师个人”不代表全组招生。</p>
+    <div class="controls recruit-controls">
+      <label>入学年份
+        <select id="recruit-year"><option value="2028">2028</option><option value="2027">2027</option><option value="">全部年份</option></select>
+      </label>
+      <label>学校
+        <select id="recruit-school"><option value="">全部学校</option></select>
+      </label>
+      <label>招生状态
+        <select id="recruit-status">
+          <option value="open">公开招募博士</option>
+          <option value="">所有线索</option>
+          <option value="restricted">限定渠道</option>
+          <option value="early">仅接受提前联系</option>
+          <option value="unclear">学位层次待核</option>
+        </select>
+      </label>
+      <button type="button" id="recruit-export" disabled>导出当前结果（CSV）</button>
+    </div>
+    <p id="recruit-count" role="status"></p>
+    <div class="cards" id="recruit-results"></div>
+    <noscript><p>请启用 JavaScript 查看筛选结果和导出。</p></noscript>
+  </section>
 </main>
 <footer>所列年度路径仅作历史参考，申请条件和接收情况以当年院校及导师确认信息为准。</footer>
 </body>

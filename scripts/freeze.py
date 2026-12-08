@@ -145,7 +145,7 @@ files.extend(['audits/985-xjtu-20261119.json', 'audits/985-xjtu-20261119.md', 't
 files.extend(['audits/985-nwpu-20261119.json', 'audits/985-nwpu-20261119.md', 'tests/fixtures/evidence/985-nwpu-20261119.json', 'tests/nwpu-expansion-20261119.test.mjs'])
 files.extend(['audits/985-lzu-20261119.json', 'audits/985-lzu-20261119.md', 'tests/fixtures/evidence/985-lzu-20261119.json', 'tests/lzu-expansion-20261119.test.mjs'])
 files.extend(['audits/985-nwsuaf-20261119.json', 'audits/985-nwsuaf-20261119.md', 'tests/fixtures/evidence/985-nwsuaf-20261119.json', 'tests/nwsuaf-expansion-20261119.test.mjs'])
-files.extend(['affiliations.html','assets/affiliations.js','assets/affiliations.css','assets/affiliation-records.js','audits/advisor-affiliations-20261123.md','tests/affiliations.test.mjs'])
+files.extend(['affiliations.html','assets/affiliations.js','assets/affiliations.css','assets/affiliation-records.js','audits/advisor-affiliations-20261123.md','tests/affiliations.test.mjs','assets/team-recruitment.js','tests/team-recruitment.test.mjs'])
 files.extend(['audits/sdu-robotics-supplement-20261127.md', 'tests/fixtures/evidence/sdu-robotics-supplement-20261127.json', 'tests/sdu-robotics-supplement-20261127.test.mjs'])
 files.extend(['audits/sdu-yuanxianfeng-20261127.md', 'tests/fixtures/evidence/sdu-yuanxianfeng-20261127.json', 'tests/sdu-yuanxianfeng-20261127.test.mjs'])
 profile_sources=set()

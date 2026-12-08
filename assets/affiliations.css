@@ -30,3 +30,11 @@ dt{font-weight:680}
 dd{margin:0;overflow-wrap:anywhere}
 .sources{display:flex;flex-wrap:wrap;gap:.25rem .85rem;margin:0;padding:0;list-style:none;font-size:.85rem}
 footer{padding-block:1.35rem 2rem}
+
+.view-switch{margin-bottom:.8rem}
+#team-recruitment{scroll-margin-top:1rem}
+#team-recruitment .boundary{margin-block:.65rem}
+.recruit-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));align-items:end}
+#recruit-export{min-height:2.65rem;background:var(--accent);color:#fff;border:0;border-radius:.4rem;padding:.45rem .7rem;font:inherit;cursor:pointer}
+#recruit-export:disabled{opacity:.5;cursor:not-allowed}
+#recruit-count{color:var(--mute);margin:.35rem 0 .7rem}

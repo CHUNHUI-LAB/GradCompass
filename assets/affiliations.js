@@ -1,3 +1,4 @@
+import {recruitment,statusLabel,filterRecruitment,recruitmentCsv} from './team-recruitment.js?v=d683cf4f00eb';
 import {people,groupsFor,organization} from './affiliation-records.js?v=a6c4fe49ed53';
 
 const mode=document.querySelector('#group-mode');
@@ -65,3 +66,44 @@ function render(){
 mode.addEventListener('change',render);
 school.addEventListener('change',render);
 render();
+
+const recruitYear=document.querySelector('#recruit-year');
+const recruitSchool=document.querySelector('#recruit-school');
+const recruitStatus=document.querySelector('#recruit-status');
+const recruitResults=document.querySelector('#recruit-results');
+const recruitCount=document.querySelector('#recruit-count');
+const recruitExport=document.querySelector('#recruit-export');
+for(const name of [...new Set(recruitment.map(r=>r.school))].sort((a,b)=>a.localeCompare(b,'zh-CN'))){
+ const option=element('option',name);
+ option.value=name;
+ recruitSchool.append(option);
+}
+const selection=()=>filterRecruitment({year:recruitYear.value,school:recruitSchool.value,status:recruitStatus.value});
+function renderRecruitment(){
+ const rows=selection();
+ recruitExport.disabled=!rows.length;
+ recruitCount.textContent=rows.length?'共 '+rows.length+' 条招生线索':'没有符合条件的线索，可调整筛选。';
+ recruitResults.replaceChildren(...rows.map(row=>{
+  const card=element('article',null,'card');
+  card.append(element('div',statusLabel[row.status],'pill'),element('h3',row.school+' · '+row.advisor),element('p',row.direction,'focus'));
+  const info=element('dl');
+  const fields=[['学院',row.college],['团队',row.team??'未核实'],['入学',row.year+' · '+row.season],['公告主体',row.scope],['申请渠道',row.route],['核查日期',row.checked]];
+  for(const [label,value] of fields)info.append(element('dt',label),element('dd',value));
+  card.append(info,element('p',row.notes),anchor('查看招生来源',row.source));
+  return card;
+ }));
+}
+for(const control of [recruitYear,recruitSchool,recruitStatus])control.addEventListener('change',renderRecruitment);
+recruitExport.addEventListener('click',()=>{
+ const rows=selection();
+ if(!rows.length)return;
+ const url=URL.createObjectURL(new Blob([recruitmentCsv(rows)],{type:'text/csv;charset=utf-8'}));
+ const download=anchor('下载招生线索',url);
+ download.download='GradCompass-团队招生-'+(recruitYear.value||'全部年份')+'.csv';
+ download.hidden=true;
+ document.body.append(download);
+ download.click();
+ download.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+renderRecruitment();
