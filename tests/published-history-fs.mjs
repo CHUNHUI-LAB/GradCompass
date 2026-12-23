@@ -135,11 +135,16 @@ export function runPublishedCounts(){
   return JSON.parse(execFileSync(process.execPath,['scripts/public-counts.mjs'],{cwd:dir,encoding:'utf8'}));
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 }
+// Preserve the exact published helper bytes separately from the optimized live test adapter.
+const historicalFsPublished=fs.readFileSync(new URL('./fixtures/history/historical-source-fs-4653bbd.mjs',import.meta.url));
+const historicalFsEntry=JSON.parse(publishedBytes('release-manifest.json')).allowedFiles.find(r=>r.path==='tests/historical-source-fs.mjs');
+assert.equal(historicalFsPublished.length,historicalFsEntry.bytes);assert.equal(sha(historicalFsPublished),historicalFsEntry.sha256);
 export default {...fs,readFileSync(file,options){
  const filename=file instanceof URL?fileURLToPath(file):typeof file==='string'?file:null;
  if(filename===null)return fs.readFileSync(file,options);
  const relative=path.relative(root,filename).split(path.sep).join('/');
  const encoding=typeof options==='string'?options:options?.encoding;
+ if(relative==='tests/historical-source-fs.mjs')return encoding?historicalFsPublished.toString(encoding):Buffer.from(historicalFsPublished);
  if(Object.hasOwn(summaryNavigationArchive.files,relative)){const bytes=summaryNavigationHistoricalTestBytes(relative);return encoding?bytes.toString(encoding):bytes;}
  if(!Object.hasOwn(archive.files,relative)){
   if(!Object.hasOwn(testArchive.files,relative)){

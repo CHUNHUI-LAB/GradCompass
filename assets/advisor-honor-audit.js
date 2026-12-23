@@ -1,0 +1,22 @@
+// Public full-catalog honors review.
+import part1 from './advisor-honor-audit-01.js?v=aeb9b4de746a';
+import part2 from './advisor-honor-audit-02.js?v=ce755d6164b7';
+import part3 from './advisor-honor-audit-03.js?v=fbbac3764951';
+import part4 from './advisor-honor-audit-04.js?v=5796f3cd10f0';
+import part5 from './advisor-honor-audit-05.js?v=af970c2df1cc';
+import part6 from './advisor-honor-audit-06.js?v=5e9d4b593a76';
+import part7 from './advisor-honor-audit-07.js?v=894cf2459a5f';
+import part8 from './advisor-honor-audit-08.js?v=53270c8961c1';
+import part9 from './advisor-honor-audit-09.js?v=22051dafc452';
+import part10 from './advisor-honor-audit-10.js?v=4a36e7121e52';
+import part11 from './advisor-honor-audit-11.js?v=51c65e07cf01';
+import part12 from './advisor-honor-audit-12.js?v=11a68405cd91';
+import part13 from './advisor-honor-audit-13.js?v=a4c67acba06b';
+import part14 from './advisor-honor-audit-14.js?v=3ce9a1ce1bbd';
+import part15 from './advisor-honor-audit-15.js?v=4d1d385fc1cd';
+import part16 from './advisor-honor-audit-16.js?v=fbd1301a176b';
+import part17 from './advisor-honor-audit-17.js?v=0d16b13c5262';
+import part18 from './advisor-honor-audit-18.js?v=6c3ca7d40504';
+import part19 from './advisor-honor-audit-19.js?v=173f3216d808';
+import part20 from './advisor-honor-audit-20.js?v=c4691c4bdf28';
+export const honorAudit=Object.assign({},part1,part2,part3,part4,part5,part6,part7,part8,part9,part10,part11,part12,part13,part14,part15,part16,part17,part18,part19,part20);

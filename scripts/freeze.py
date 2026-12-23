@@ -148,7 +148,9 @@ files.extend(['audits/985-nwsuaf-20261119.json', 'audits/985-nwsuaf-20261119.md'
 files.extend(['affiliations.html','assets/affiliations.js','assets/affiliations.css','assets/affiliation-records.js','audits/advisor-affiliations-20261123.md','tests/affiliations.test.mjs','assets/team-recruitment.js','tests/team-recruitment.test.mjs'])
 files.extend(['audits/sdu-robotics-supplement-20261127.md', 'tests/fixtures/evidence/sdu-robotics-supplement-20261127.json', 'tests/sdu-robotics-supplement-20261127.test.mjs'])
 files.extend(['audits/sdu-yuanxianfeng-20261127.md', 'tests/fixtures/evidence/sdu-yuanxianfeng-20261127.json', 'tests/sdu-yuanxianfeng-20261127.test.mjs'])
-files.extend(['assets/advisor-honors.js','tests/advisor-honors.test.mjs','audits/advisor-honors-20261223.md'])
+files.extend(['assets/advisor-honors.js','tests/advisor-honors.test.mjs','audits/advisor-honors-20261223.md','assets/advisor-honor-audit.js','tests/advisor-honor-audit.test.mjs','audits/advisor-honors-20261224.md'])
+files.extend('assets/advisor-honor-audit-%02d.js'%i for i in range(1,21))
+files.append('tests/fixtures/history/historical-source-fs-4653bbd.mjs')
 profile_sources=set()
 def collect_sources(value):
     if isinstance(value,list):

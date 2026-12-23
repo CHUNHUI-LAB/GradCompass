@@ -1,4 +1,4 @@
-import {renderHonorBadges} from './advisor-honors.js?v=087513b87067';
+import {renderHonorBadges} from './advisor-honors.js?v=611affb91fc2';
 import {recruitmentPriority,intakeLabels} from './recruitment-priorities.js?v=8c0cdac2b87f';
 import {browseAdvisors,filterOpportunities,escapeHTML,readerText,safeUrl,institutionLabel,rankOf,rankLabels,themesFor,textValue} from './core.js?v=42caab1d2fdc';
 import {profileSummary} from './profiles.js?v=d76b3070e3e9';

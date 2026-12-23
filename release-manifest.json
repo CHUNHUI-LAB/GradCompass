@@ -63,12 +63,117 @@
     {
       "path": "assets/advisor-cards.js",
       "bytes": 7868,
-      "sha256": "291f6c7d4f60cca797a9de2e6550b3aeb56b3e89ee6f55d10c6fdf6c2084fe1c"
+      "sha256": "ec9bbfdbc41024d6de2c266a6db1c05b5ba3fad566e5a950b69ae5f06953d263"
+    },
+    {
+      "path": "assets/advisor-honor-audit-01.js",
+      "bytes": 40747,
+      "sha256": "aeb9b4de746ad7e2713be40e4650b429714bd3319d59f1a12764f5ee3e4aa1dc"
+    },
+    {
+      "path": "assets/advisor-honor-audit-02.js",
+      "bytes": 39559,
+      "sha256": "ce755d6164b7b2c9542330893563e2e18b29f65cb7730a62987dd21a13ab6633"
+    },
+    {
+      "path": "assets/advisor-honor-audit-03.js",
+      "bytes": 37591,
+      "sha256": "fbbac3764951b0d0693f583545f0cb4fcb7135d749c32d0e4c77cd5fefc9eedb"
+    },
+    {
+      "path": "assets/advisor-honor-audit-04.js",
+      "bytes": 37328,
+      "sha256": "5796f3cd10f0cd7aeba635958fb614ea32bb79a99812222e991f9276c9130f60"
+    },
+    {
+      "path": "assets/advisor-honor-audit-05.js",
+      "bytes": 38775,
+      "sha256": "af970c2df1ccafe23486eaf50555d2aa161db2dca707fce48c23d7f2b6d31249"
+    },
+    {
+      "path": "assets/advisor-honor-audit-06.js",
+      "bytes": 41250,
+      "sha256": "5e9d4b593a761c33fed2bcd968003ccb47b91f4a60690c92f48653d98b35a4c7"
+    },
+    {
+      "path": "assets/advisor-honor-audit-07.js",
+      "bytes": 40414,
+      "sha256": "894cf2459a5fee9349eb12f8f088a1de3726ae6739d672cc4634a114622614d4"
+    },
+    {
+      "path": "assets/advisor-honor-audit-08.js",
+      "bytes": 39856,
+      "sha256": "53270c8961c1805f380812b75e28d2edcf66714d44b2fa7b7560a3d317935a82"
+    },
+    {
+      "path": "assets/advisor-honor-audit-09.js",
+      "bytes": 37252,
+      "sha256": "22051dafc45237101cbf850c737a1a358b0d6c81ca218912c1de9c6b19976142"
+    },
+    {
+      "path": "assets/advisor-honor-audit-10.js",
+      "bytes": 36322,
+      "sha256": "4a36e7121e52e0c2ba8a15690281cb0390fd4d025cf9039d7d30f824b7b7be1c"
+    },
+    {
+      "path": "assets/advisor-honor-audit-11.js",
+      "bytes": 35881,
+      "sha256": "51c65e07cf016d27b1633c269b5e21164bcd59143fdacea18c2aa31e33a35bd5"
+    },
+    {
+      "path": "assets/advisor-honor-audit-12.js",
+      "bytes": 35199,
+      "sha256": "11a68405cd91b23d44ed34482c0ad7354477653dc581d148878c9876c867c57c"
+    },
+    {
+      "path": "assets/advisor-honor-audit-13.js",
+      "bytes": 37505,
+      "sha256": "a4c67acba06b0f8e2e4fe46463e1cebd9baceb6c4472c5015821b60c6ce1b7e4"
+    },
+    {
+      "path": "assets/advisor-honor-audit-14.js",
+      "bytes": 32136,
+      "sha256": "3ce9a1ce1bbd6dc8966ab60bc8068c610ae9b238d9e79fe675a422e48de75517"
+    },
+    {
+      "path": "assets/advisor-honor-audit-15.js",
+      "bytes": 38178,
+      "sha256": "4d1d385fc1cdf21d4f495c4ccfda23ba493612b1cc4a8bdf26915f4bec3337f4"
+    },
+    {
+      "path": "assets/advisor-honor-audit-16.js",
+      "bytes": 36654,
+      "sha256": "fbd1301a176b776464260220e593657ff33e2fb493d64036a19b36f53bb196f1"
+    },
+    {
+      "path": "assets/advisor-honor-audit-17.js",
+      "bytes": 35227,
+      "sha256": "0d16b13c5262591465d3518d012fc4cf0a2b8b1c9784b944800ffd5135e66673"
+    },
+    {
+      "path": "assets/advisor-honor-audit-18.js",
+      "bytes": 39285,
+      "sha256": "6c3ca7d40504e19106eaa55b989c10823b9e89e080d560994eb28a9738e9a95a"
+    },
+    {
+      "path": "assets/advisor-honor-audit-19.js",
+      "bytes": 36974,
+      "sha256": "173f3216d808a9b6db5a2cf1b50d50824ab09abee2f3416541e23613561dd83f"
+    },
+    {
+      "path": "assets/advisor-honor-audit-20.js",
+      "bytes": 7191,
+      "sha256": "c4691c4bdf28b0d394900d68107796a3768a37defaea050b8b1ffba2629bc8c8"
+    },
+    {
+      "path": "assets/advisor-honor-audit.js",
+      "bytes": 1503,
+      "sha256": "62aafb72480e1901c065ca01e687c4a01d5d20e7d7adb9f634db999686fa9180"
     },
     {
       "path": "assets/advisor-honors.js",
-      "bytes": 8748,
-      "sha256": "087513b8706745b515071255a1e2cbf0f07b99e3d5c2b7d23a454a7f32b04348"
+      "bytes": 9937,
+      "sha256": "611affb91fc272cabab622c219b20e45e51c90396fdf2d2ee30fb2f68b429581"
     },
     {
       "path": "assets/advisor-priorities.js",
@@ -93,7 +198,7 @@
     {
       "path": "assets/app.js",
       "bytes": 78283,
-      "sha256": "83182a66bba94f0d309c53adf4192bc5de2df2672182f84ef01f4e7d45272c44"
+      "sha256": "158a336c72c6306766eec40478980592a06aebe1f7392b64ed564ec378bb7f16"
     },
     {
       "path": "assets/appointments.js",
@@ -506,6 +611,11 @@
       "sha256": "2c239945e3b8724fb62f9d23c7173df27121eec1c510d8e382a84e33f2d57ce4"
     },
     {
+      "path": "audits/advisor-honors-20261224.md",
+      "bytes": 1497,
+      "sha256": "027d244f9049221d707868ee1385bb30dcb754dc792c83e602c8952fd25ac413"
+    },
+    {
       "path": "audits/all-schools-rescreen-20261019.json",
       "bytes": 1368479,
       "sha256": "0184f98d5610e8a6f9a7c16e4bde374f3e6ac2715ddcfe5cf10bb7ae9127e394"
@@ -838,7 +948,7 @@
     {
       "path": "index.html",
       "bytes": 12598,
-      "sha256": "93b5304fd5571f0ba8b8cd9d7a762ed69182199738bf1819a661f64e1b3f6b16"
+      "sha256": "a578106c9b8209be31348cce3e9d7a795faee84c9094cc897921778ef98d5cf4"
     },
     {
       "path": "package-lock.json",
@@ -857,8 +967,8 @@
     },
     {
       "path": "scripts/freeze.py",
-      "bytes": 24328,
-      "sha256": "6f8d729e9c968f3a7d73f601c56d6e1faa50e1d1b904c8229074a5e22fc7685c"
+      "bytes": 24579,
+      "sha256": "713d232bc7ec5059d3d146513ef9165968dae30c0fc08612864005c321f9d92d"
     },
     {
       "path": "scripts/public-counts.mjs",
@@ -889,6 +999,11 @@
       "path": "tests/advisor-followup-20261103.test.mjs",
       "bytes": 3319,
       "sha256": "9fc1804f202fcd738e2167fbd8c08c3076025470b0ab1f53205d562b492247dc"
+    },
+    {
+      "path": "tests/advisor-honor-audit.test.mjs",
+      "bytes": 1917,
+      "sha256": "12b121bff9be8c5f86b3c9cb1ad266a42d47fff243705e5f148516544cb1e3d8"
     },
     {
       "path": "tests/advisor-honors.test.mjs",
@@ -1451,6 +1566,11 @@
       "sha256": "fd89f026d1306d33044999be5cfb8b97e46e861f359abdb1a4453aa849a94a9d"
     },
     {
+      "path": "tests/fixtures/history/historical-source-fs-4653bbd.mjs",
+      "bytes": 1631,
+      "sha256": "0c7e914b21f3d60eeceb247bc401f41e0ca469bf0dc4ace0447c4b11cab1737b"
+    },
+    {
       "path": "tests/fixtures/history/public-audit-20261006-app.js",
       "bytes": 72357,
       "sha256": "672d4904e5c5bf1af91e403f6001042c90b60b2d3c15ac61fa12e5f4f3314daf"
@@ -1637,8 +1757,8 @@
     },
     {
       "path": "tests/historical-source-fs.mjs",
-      "bytes": 1631,
-      "sha256": "0c7e914b21f3d60eeceb247bc401f41e0ca469bf0dc4ace0447c4b11cab1737b"
+      "bytes": 2411,
+      "sha256": "0358ba67de73abdb0fd8022f34f7b2d371ce03383e4a1f33a43c5c64eb52b9fd"
     },
     {
       "path": "tests/hit-expansion-20261117.test.mjs",
@@ -1882,8 +2002,8 @@
     },
     {
       "path": "tests/profile-link-label-20261117.test.mjs",
-      "bytes": 2859,
-      "sha256": "830d5a2a791deeb5fea3ccb228ac2e92a96d7194f67f9198ae55cc005109e2bb"
+      "bytes": 3131,
+      "sha256": "6241e65a330e9ea0f3121152279009f6d12a8bbb988205f3e4d7212282edf7d9"
     },
     {
       "path": "tests/profiles-batch5.test.mjs",
@@ -1962,8 +2082,8 @@
     },
     {
       "path": "tests/published-history-fs.mjs",
-      "bytes": 13565,
-      "sha256": "993f911a0c0766ff71040063b1a46708b3bd5a36221c071c81582e44754b8203"
+      "bytes": 14200,
+      "sha256": "cef0efb388f878b098fee84efeb1a60063c3e64cf02d290dfae02994717ae180"
     },
     {
       "path": "tests/published-history-inputs.test.mjs",
