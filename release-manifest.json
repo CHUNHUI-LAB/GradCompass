@@ -62,8 +62,13 @@
     },
     {
       "path": "assets/advisor-cards.js",
-      "bytes": 7766,
-      "sha256": "cdd76c5ff847f8f14f13df4cbb9e4bc460e8f0ba17f3e943f1eb2b2d4fad7fff"
+      "bytes": 7868,
+      "sha256": "291f6c7d4f60cca797a9de2e6550b3aeb56b3e89ee6f55d10c6fdf6c2084fe1c"
+    },
+    {
+      "path": "assets/advisor-honors.js",
+      "bytes": 8748,
+      "sha256": "087513b8706745b515071255a1e2cbf0f07b99e3d5c2b7d23a454a7f32b04348"
     },
     {
       "path": "assets/advisor-priorities.js",
@@ -87,8 +92,8 @@
     },
     {
       "path": "assets/app.js",
-      "bytes": 78185,
-      "sha256": "2cb76a10e9a80939e708d1c647a46c65672d80d6b69d1990b5ef997ae459e33f"
+      "bytes": 78283,
+      "sha256": "83182a66bba94f0d309c53adf4192bc5de2df2672182f84ef01f4e7d45272c44"
     },
     {
       "path": "assets/appointments.js",
@@ -496,6 +501,11 @@
       "sha256": "cdcf4c1bcc83f0fb18a17edc852d3491935b75eebab002386f5d3a1baaf987f3"
     },
     {
+      "path": "audits/advisor-honors-20261223.md",
+      "bytes": 1186,
+      "sha256": "2c239945e3b8724fb62f9d23c7173df27121eec1c510d8e382a84e33f2d57ce4"
+    },
+    {
       "path": "audits/all-schools-rescreen-20261019.json",
       "bytes": 1368479,
       "sha256": "0184f98d5610e8a6f9a7c16e4bde374f3e6ac2715ddcfe5cf10bb7ae9127e394"
@@ -828,7 +838,7 @@
     {
       "path": "index.html",
       "bytes": 12598,
-      "sha256": "4385af554b644796e27f671f0e2dcb1ffbf3445dcaec3bc2dd771e1e3f1df7be"
+      "sha256": "93b5304fd5571f0ba8b8cd9d7a762ed69182199738bf1819a661f64e1b3f6b16"
     },
     {
       "path": "package-lock.json",
@@ -847,8 +857,8 @@
     },
     {
       "path": "scripts/freeze.py",
-      "bytes": 24217,
-      "sha256": "8f9c4239f6b7aedbcc39fa7f972765ef0429cfbe37fad739d6e45d62dc5a52a8"
+      "bytes": 24328,
+      "sha256": "6f8d729e9c968f3a7d73f601c56d6e1faa50e1d1b904c8229074a5e22fc7685c"
     },
     {
       "path": "scripts/public-counts.mjs",
@@ -879,6 +889,11 @@
       "path": "tests/advisor-followup-20261103.test.mjs",
       "bytes": 3319,
       "sha256": "9fc1804f202fcd738e2167fbd8c08c3076025470b0ab1f53205d562b492247dc"
+    },
+    {
+      "path": "tests/advisor-honors.test.mjs",
+      "bytes": 2181,
+      "sha256": "5ca8d2cc3cdbcebba51261c6c9235f77d032f6d82a46e47204484715b13443f2"
     },
     {
       "path": "tests/advisor-priorities-browser.mjs",
