@@ -68,3 +68,62 @@ export {honorAudit};
 function source(url,label){const safe=safeUrl(url);return safe?`<a class="source-link" href="${esc(safe)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`:'';}
 export function renderHonorBadges(id){const items=honorRecords[id]?.items;if(!items?.length){const a=honorAudit[id];if(a?.status!=='verified_titles')return '';return `<div class="tags advisor-honors" aria-label="人才与荣誉"><span class="tag">${esc(a.headline||'已核到公开人才／学术荣誉')}</span><span class="tag">详情与来源</span></div>`;}return `<div class="tags advisor-honors" aria-label="人才称号">${items.slice(0,2).map(h=>`<span class="tag">${esc(h.label)}</span>`).join('')}${items.length>2?`<span class="tag">另${items.length-2}项 · 详情见来源</span>`:''}</div>`;}
 export function renderHonorSection(id){const r=honorRecords[id];if(!r&&honorAudit[id]){const a=honorAudit[id];const status=a.status==='blocked_needs_retry'?'已两次尝试核查，公开证据仍受限':a.status==='reviewed_no_public_evidence'?'本轮未核到明确公开的个人现任人才称号／荣誉；不代表未获得。':'已核到公开人才称号／学术荣誉';return `<section class="detail-section advisor-honor-review"><h3>人才称号与学术荣誉</h3><p><strong>${esc(status)}</strong></p><p>${esc(a.summary)}</p><div class="link-list">${a.sources.map((url,i)=>source(url,'核验来源 '+(i+1))).join('')}</div><p class="small-note">核验于 ${esc(a.checkedDate)}。本节保留公开证据的完整语境；人才计划、科研／教学奖励、历史学生荣誉、提名和普通会员须区分。不推断具体人才项目、资助期限或招生资格。</p></section>`;}if(!r)return '<section class="detail-section advisor-honor-review"><h3>人才称号与学术荣誉</h3><p class="small-note">尚未专项核查。不表示导师没有人才称号。</p></section>';return `<section class="detail-section advisor-honor-review"><h3>人才称号与学术荣誉</h3>${r.items.length?`<ul>${r.items.map(h=>`<li><strong>${esc(h.label)}</strong> · ${esc(categories[h.category])}${h.year?` · ${esc(String(h.year))}年`:''}${h.note?`<p class="small-note">${esc(h.note)}</p>`:''}<div class="link-list">${source(h.url,'核验来源')}</div></li>`).join('')}</ul>`:`<p>本轮未核到明确公开的人才称号；不代表未获得。</p><div class="link-list">${source(r.source,'已核查主页')}</div>`}<p class="small-note">核验于 ${esc(r.checkedDate)}。称号和职称分开记录；省级基金、国家基金、校内计划、学会会士不等同。既往荣誉不代表仍在资助期，不证明导师个人名额、可用经费或指导质量。</p></section>`;}
+
+// The audit's newer records are evidence summaries, not structured taxonomies.
+// Preserve explicit scope; keyword alternatives are discovery, never a qualification ruling.
+const nationalJie=/国家(?:自然科学基金(?:委)?)?\s*(?:杰青|杰出青年科学基金|青年科学基金(?:项目)?[（(\s]*A类|青年A类|青A)|(?:NSFC|国自然)\s*(?:杰青|杰出青年科学基金|青A|青年科学基金(?:项目)?[（(\s]*A类)/i;
+const nationalYou=/国家(?:自然科学基金(?:委)?)?\s*(?:优青|优秀青年科学基金|青年科学基金(?:项目)?[（(\s]*B类|青年B类|青B|青年A类及B类)|(?:NSFC|国自然)\s*(?:优青|优秀青年科学基金|青B|青年科学基金(?:项目)?[（(\s]*B类)|NSFC\s+Excellent Young Scientists? Fund/i;
+const overseas=/海外优青|(?:国家自然科学基金(?:委)?|国家|国自然|NSFC)\s*(?:优秀青年科学基金(?:项目)?|优青)[（(\s]*海外|NSFC\s+Excellent Young Scientists? Fund\s*\(Overseas\)/i;
+const deny=/非本人|不计本人|不当国家|不等国家|不等同国家|非NSFC|非国家|非海外|未明确海外|未指名海外|未明是否海外|非自行推断海外|不推NSFC|不径写|not\s+海外|待重查|不归本人|不属于本人|不能.*推断|不推断.*(?:杰青|优青|青[AB]|Fellow)|不能.*(?:杰青|优青|青[AB]|Fellow)|不作.*(?:杰青|优青|青[AB]|Fellow)|不等于.*(?:杰青|优青|青[AB]|Fellow)|不是.*(?:杰青|优青|青[AB]|Fellow)|(?:非|无|未获|未列|未查到|未见|待核)\s*(?:国家(?:级)?|海外)?(?:杰青|优青|青[AB]|Fellow)|参与.*(?:杰青|优青)|导师.{0,25}(?:杰青|优青|Fellow)|合作方/iu;
+function honorClauses(s){
+ const parts=[];let depth=0,start=0;const text=s||'';
+ for(let i=0;i<text.length;i++){const c=text[i];if('（('.includes(c))depth++;else if('）)'.includes(c))depth=Math.max(0,depth-1);else if(depth===0&&/[；;、。\n]/.test(c)){parts.push(text.slice(start,i));start=i+1;}}
+ parts.push(text.slice(start));return parts.map(x=>x.trim()).filter(x=>x&&!deny.test(x));
+}
+function honorInfo(id){
+ const structured=honorRecords[id];
+ if(structured)return {status:structured.items.length?'verified_titles':'reviewed_no_public_evidence',items:structured.items,clauses:structured.items.map(x=>x.label)};
+ const audit=honorAudit[id];
+ return {status:audit?.status||'unreviewed',items:[],clauses:audit?.status==='verified_titles'?honorClauses(audit.summary):[]};
+}
+// Presets intentionally require an explicit national/overseas phrase for
+// national awards. Broader keywords are labelled separately.
+const titlePresets={
+ academicians:t=>/中国科学院院士|中国工程院院士|两院院士/.test(t)&&!/候选|有效候选|提名|导师|团队|不当|不算|不归|不是/.test(t),
+ national_leader:t=>/国家(?:级)?(?:高层次|科技创新)?领军人才|国家万人计划|万人计划科技创新领军|长江(?:学者)?特聘/.test(t),
+ youth_support:t=>/中国科协.{0,10}青年人才托举|中国科协.{0,10}青托|CAST.{0,5}青托/.test(t),
+ jieqing:t=>nationalJie.test(t),
+ youqing:t=>nationalYou.test(t)&&!overseas.test(t)&&!/港澳|香港|澳门|Hong Kong|Macao|Macau/i.test(t),
+ overseas:t=>overseas.test(t)&&!/省.{0,8}海外优青|市.{0,8}海外优青|省级|市级|非海外|不.*海外优青/.test(t),
+ changjiang:t=>/长江学者|长江特聘|青年长江/.test(t),
+ national_youth:t=>/国家(?:级)?(?:海外)?(?:高层次|高水平|优秀|创新)?(?:青年人才|青年项目)|国家[“"]?四青|青年千人|万人计划青年拔尖|国家青年拔尖/.test(t),
+ regional:t=>/泰山学者|珠江人才|天府学者|钱江学者|扬帆计划|省级人才|省级青年人才|市级人才|北京市科技新星|省优秀青年科学基金|省杰出青年科学基金|省杰青|省优青|市杰青|市优青|省级杰青|省级优青|[省市](?:自然科学基金)?(?:杰出青年|优秀青年|杰青|优青)|省.{0,8}人才计划|市.{0,8}人才计划/.test(t),
+ institutional:t=>/(?:人才|学者|青年|教授).{0,15}[（(]校级|校级.{0,10}(?:人才|学者)|校(?:青年|拔尖|高层次|百人)人才|博雅青年学者|水木学者|校百人计划|大学百人计划|青百A岗|青年学者未来计划/.test(t),
+ fellowship:t=>/\b(?:IEEE|ACM|IAPR|IET|AAAI|AAAS|ASME|CAA|BCS|AAIA|Optica|SPIE)\s+Fellow\b|学会会士/i.test(t),
+ jieqing_text:t=>/杰青|杰出青年科学基金|青年科学基金(?:项目)?[（(\s]*A类|青A/.test(t),
+ youqing_text:t=>/优青|优秀青年科学基金|青年科学基金(?:项目)?[（(\s]*B类|青B|Excellent Young Scientists? Fund/i.test(t)
+};
+export function honorMatchText(id,key){
+ const {status,clauses}=honorInfo(id);
+ if(status!=='verified_titles'||!Object.hasOwn(titlePresets,key))return [];
+ const exclusions={
+   jieqing:new Set(['cau-su-wenhao','seu-qi-lei','hit-zhuyanhe']),
+   youqing:new Set(['bnu-si-bailu','hit-loveoccult','neu-liangzhongchao','pku-yang-yaodong','tju-shan-xianlei','tongji-zhang-junqi','sdu-hanwencheng']),
+   overseas:new Set(['csu-huangliming','dlut-zhangzhuoran','hkust-yajing-shen','hnu-yinhuan','hust-zhaoxingwei','jlu-wangzhe','pku-chu-mengyu','sdu-renzhongjing','sjtu-he-jianping','sjtu-lu-cewu','sjtu-zou-yingtian'])
+ };
+ if(exclusions[key]?.has(id))return [];
+ if(key==='regional'&&honorRecords[id])return honorRecords[id].items.filter(x=>x.category==='regional').map(x=>x.label);
+ if(key==='institutional'&&honorRecords[id])return honorRecords[id].items.filter(x=>x.category==='institution').map(x=>x.label);
+ if(key==='fellowship'&&honorRecords[id])return honorRecords[id].items.filter(x=>x.category==='society'&&titlePresets[key](x.label)).map(x=>x.label);
+ return clauses.filter(titlePresets[key]);
+}
+export function honorMatches(id,key){
+ if(!key)return true;
+ const {status}=honorInfo(id);
+ if(['verified_titles','reviewed_no_public_evidence','blocked_needs_retry','unreviewed'].includes(key))return status===key;
+ return honorMatchText(id,key).length>0;
+}
+export function renderHonorFilterEvidence(id,key){
+ const clauses=honorMatchText(id,key);
+ return clauses.length?`<p class="small-note honor-filter-evidence">称号匹配：${clauses.map(esc).join('；')}</p>`:'';
+}

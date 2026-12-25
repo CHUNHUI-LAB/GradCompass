@@ -1,9 +1,9 @@
-import {renderHonorSection} from './advisor-honors.js?v=611affb91fc2';
+import {renderHonorSection} from './advisor-honors.js?v=b917eedf65ca';
 import {renderAdvisorPriorities} from './advisor-priorities.js?v=940e94b3e766';
 import {recruitmentPriority,intakeLabels} from './recruitment-priorities.js?v=8c0cdac2b87f';
 import {renderOpportunityComparison} from './opportunity-comparison.js?v=a67bec186b53';
 import {appointmentStatus,appointmentLabels,appointmentWindow} from './appointments.js?v=d6a2f4df2f6c';
-import {groupAdvisorResults,renderAdvisorCard,advisorResultCount} from './advisor-cards.js?v=ec9bbfdbc410';
+import {groupAdvisorResults,browseHonorAdvisors,renderAdvisorCard,advisorResultCount} from './advisor-cards.js?v=35bb12c15bf5';
 import {renderProjectCard,renderDeadlineTimeline,renderMaterialCard,renderSourceDirectory} from './editorial-views.js?v=1757eed4c723';
 import {enhanceReader} from './reader.js?v=45a074f571c2';
 import {reconcileResults} from './result-dom.js?v=ea6b026bd694';
@@ -26,8 +26,8 @@ let opportunityDifferencesOnly=false,comparisonReturnFocus=null,initializing=fal
 const viewLabels={advisors:'找导师',routes:'申请项目',deadlines:'截止日期',materials:'申请材料',experiences:'申请经验',sources:'信息来源'};
 const viewDescriptions={advisors:'了解导师的研究方向，查看对应学位项目和研究助理岗位。已核实学位关联与岗位单列；暂无已核实关联的导师仍保留研究资料，不表示不招生。',routes:'先了解项目怎样培养、研究什么，再查看招生方式、前置学历、批次、材料和相关导师。MSc、MPhil、PhD 与 RA 聘用分别核对。',deadlines:'查看已公布的申请截止日期、已截止的轮次和待确认的批次；未来截止日期不代表现在已开放申请。',materials:'按项目查看官方材料要求；提交前请核对当期申请系统的完整清单。',experiences:'',sources:'了解信息来源、核验范围与更新状态。'};
 const countsLabel={advisors:'条机会',routes:'个学位项目',deadlines:'项日期记录',materials:'组材料要求'};
-const emptyFilters=()=>({query:'',institution:'',topic:'',opportunityType:'',opening:'',rank:'',appointment:'',intake:''});
-const viewFilterKeys={advisors:['query','institution','rank','appointment','intake','topic','opportunityType','opening'],routes:['query','institution','opportunityType'],deadlines:['query','institution','opportunityType'],materials:['query','institution','opportunityType'],experiences:[],sources:[]};
+const emptyFilters=()=>({query:'',institution:'',topic:'',opportunityType:'',opening:'',rank:'',appointment:'',intake:'',honor:''});
+const viewFilterKeys={advisors:['query','institution','rank','appointment','intake','topic','opportunityType','opening','honor'],routes:['query','institution','opportunityType'],deadlines:['query','institution','opportunityType'],materials:['query','institution','opportunityType'],experiences:[],sources:[]};
 const filterStates=Object.fromEntries(Object.keys(viewFilterKeys).map(view=>[view,emptyFilters()]));
 let state=filterStates.advisors;
 const openLabel={explicit:'已找到招生说明',unknown:'招生年份或名额待确认',closed:'已明确停止招生'};
@@ -49,7 +49,7 @@ function routeCard(r){return renderProjectCard(r,{catalog,selectedIds:projectCom
 function emptyResult(){if(currentView==='advisors'&&state.intake==='fall2028_phd')return `<div class="empty"><h3>没有匹配的明确 2028 Fall 博士招募</h3><p>只有个人来源同时明确博士与 2028 秋季，才会进入此筛选。可移除已选条件，或查看单列的 2028 年博士线索；未核实不等于不招生。</p><button type="button" data-priority-key="intake" data-priority-value="year2028_phd">查看 2028 年博士线索</button><button data-reset>重置筛选</button></div>`;if(state.opportunityType==='RA'&&currentView==='routes')return `<div class="empty"><h3>RA 是科研岗位，不是学位项目</h3><p>RA 岗位请到「找导师」查看，本页只列学位项目</p><button data-switch="advisors">去找导师，查看 RA 岗位</button></div>`;if(state.opportunityType==='RA'){const hasVerifiedJobs=filterOpportunities(catalog,{opportunityType:'RA'}).length>0;return hasVerifiedJobs?`<div class="empty"><h3>当前筛选下没有匹配的 RA 岗位</h3><p>目录中仍有已核实岗位，可点击上方条件逐项放宽筛选。个人任职资格、工作许可和剩余名额仍需向雇主核对。</p><button data-reset>清空筛选，查看机会</button></div>`:`<div class="empty"><h3>暂无已核实本科可任职的 RA 岗位</h3><p>当前目录只纳入岗位学历与招募状态已核实的记录。未收录不表示没有岗位；笼统的 RA 招募仍保留在导师详情。</p><button data-reset>查看其他机会</button></div>`;}return `<div class="empty"><h3>没有同时满足这些条件的记录</h3><p>${activeFilterEntries().length?'点击上方已选条件可单独移除，或清空筛选重新查找':'可以减少一个筛选条件，或重新搜索研究方向'}</p><button data-reset>重置筛选</button></div>`;}
 function renderAdvisors(){
  const groups=groupAdvisorResults(catalog,state);
- const items=groups.map(group=>({key:group.advisor.id,html:renderAdvisorCard(group,{catalog,profiles:advisorProfiles,profileState:profileSupplementState,compareIds})}));
+ const items=groups.map(group=>({key:group.advisor.id,html:renderAdvisorCard(group,{catalog,profiles:advisorProfiles,profileState:profileSupplementState,compareIds,honorFilter:state.honor})}));
  if(!items.length)items.push({key:'empty',html:emptyResult()});
  reconcileResults($('#view-content'),items,{scope:'advisors',animate:true});
  $('#result-count').textContent=advisorResultCount(groups);
@@ -233,12 +233,12 @@ function bindExperienceTools(){
  document.addEventListener('change',evt=>{if(currentView==='experiences'&&activeExperienceId===null&&evt.target.id==='experience-collection'){clearTimeout(experienceSearchTimer);experienceFilters.collection=['bachelor','cross-background'].includes(evt.target.value)?evt.target.value:'';refreshExperienceResults();}});
 }
 function setCount(n){$('#result-count').textContent=`${n} ${countsLabel[currentView]||'条记录'}`;}
-function syncFilterValues(filters=state){for(const [id,key] of [['search','query'],['institution-filter','institution'],['rank-filter','rank'],['appointment-filter','appointment'],['intake-filter','intake'],['topic-filter','topic'],['opportunity-filter','opportunityType'],['opening-filter','opening']]){if(id==='search'&&searchComposing)continue;$('#'+id).value=filters[key];}}
+function syncFilterValues(filters=state){for(const [id,key] of [['search','query'],['institution-filter','institution'],['rank-filter','rank'],['appointment-filter','appointment'],['intake-filter','intake'],['topic-filter','topic'],['opportunity-filter','opportunityType'],['opening-filter','opening'],['honor-filter','honor']]){if(id==='search'&&searchComposing)continue;$('#'+id).value=filters[key];}}
 // Summarize only this page's supported controls; labels come from the visible option.
-const filterControls={query:'search',institution:'institution-filter',rank:'rank-filter',appointment:'appointment-filter',intake:'intake-filter',topic:'topic-filter',opportunityType:'opportunity-filter',opening:'opening-filter'};
+const filterControls={query:'search',institution:'institution-filter',rank:'rank-filter',appointment:'appointment-filter',intake:'intake-filter',topic:'topic-filter',opportunityType:'opportunity-filter',opening:'opening-filter',honor:'honor-filter'};
 let activeFilterMarkup='';
 function activeFilterEntries(){
- const labels={query:'关键词',institution:'学校',rank:'导师职级',appointment:'入职时间',intake:'2028 招募证据',topic:'研究方向',opportunityType:currentView==='materials'?'适用学位':['routes','deadlines'].includes(currentView)?'学位类型':'申请类型',opening:state.opportunityType==='RA'?'招聘信息':'招生信息'};
+ const labels={query:'关键词',institution:'学校',rank:'导师职级',appointment:'入职时间',intake:'2028 招募证据',honor:'人才称号／荣誉',topic:'研究方向',opportunityType:currentView==='materials'?'适用学位':['routes','deadlines'].includes(currentView)?'学位类型':'申请类型',opening:state.opportunityType==='RA'?'招聘信息':'招生信息'};
  return viewFilterKeys[currentView].filter(key=>state[key]).map(key=>({key,label:labels[key],value:key==='query'?state[key]:[...($('#'+filterControls[key]).options||[])].find(option=>option.value===state[key])?.textContent||state[key]}));
 }
 function renderActiveFilters(){
@@ -265,8 +265,8 @@ function configureFilters(){
  $('.advanced-filters').hidden=!keys.includes('rank')&&!keys.includes('opening');
  $('.filters').hidden=!keys.length;$('.search-surface').hidden=!keys.includes('query');
  $('.workspace').classList.toggle('sources-view',!keys.length);
- for(const [id,key] of [['institution','institution'],['rank','rank'],['appointment','appointment'],['intake','intake'],['topic','topic'],['opportunity','opportunityType'],['opening','opening']])$('#'+id+'-filter-label').hidden=!keys.includes(key);
- $('#rank-filter-note').hidden=!keys.includes('rank');$('#appointment-filter-note').hidden=!keys.includes('appointment');
+ for(const [id,key] of [['institution','institution'],['rank','rank'],['appointment','appointment'],['intake','intake'],['topic','topic'],['opportunity','opportunityType'],['opening','opening'],['honor','honor']])$('#'+id+'-filter-label').hidden=!keys.includes(key);
+ $('#honor-filter').setAttribute('aria-describedby','honor-filter-note');$('#honor-filter-note').hidden=!keys.includes('honor');$('#rank-filter-note').hidden=!keys.includes('rank');$('#appointment-filter-note').hidden=!keys.includes('appointment');
  $('#appointment-filter').disabled=advisorProfiles.size===0;
  $('#appointment-filter').setAttribute('aria-describedby','appointment-filter-note');
  $('#appointment-filter-note').textContent=(profileSupplementState==='loading'?'任职资料载入中，完成后可筛选。 ':profileSupplementState==='unavailable'?'任职资料暂未载入，可在结果区重试。 ':'')+`按 ${appointmentWindow.asOf}（UTC）计算，窗口为 ${appointmentWindow.start} 至 ${appointmentWindow.end}。按本校教研首次任职筛选；来源核查日期单独保留，入职不证明年龄或博士名额。`;
@@ -342,7 +342,7 @@ function updateMobileFilterSummary(){
 function updateFilterDraftCount(){
  if(!filterDraft)return;
  let count=0,unit='条记录';
- if(currentView==='advisors'){count=browseAdvisors(catalog,filterDraft).length;unit='位导师';}
+ if(currentView==='advisors'){count=browseHonorAdvisors(catalog,filterDraft).length;unit='位导师';}
  else if(currentView==='routes'){count=filterProjectRoutes(catalog,filterDraft).length;unit='个项目';}
  else if(currentView==='deadlines'){count=filterDeadlines(catalog,filterDraft).length;unit='项日期';}
  else if(currentView==='materials'){const saved=state;try{state=filterDraft;count=(catalog.materials||[]).filter(materialMatches).length;}finally{state=saved;}unit='组材料';}
@@ -492,7 +492,7 @@ function handleDocumentClick(evt){
 function bind(){
  if(appBound)return;appBound=true;bindExperienceTools();
  $('#menu-toggle').addEventListener('click',()=>{const expanded=$('#menu-toggle').getAttribute?.('aria-expanded')==='true';if(expanded)closeNavigationMenu();else{$('#menu-toggle').setAttribute('aria-expanded','true');$('#menu-toggle').setAttribute('aria-label','收起主导航');$('.site-header').setAttribute('data-menu-open','');}});
- for(const type of ['institution','topic','opportunity','opening','rank','appointment','intake'])$(`#${type}-filter`).addEventListener('change',evt=>{
+ for(const type of ['institution','topic','opportunity','opening','rank','appointment','intake','honor'])$(`#${type}-filter`).addEventListener('change',evt=>{
   const key=type==='opportunity'?'opportunityType':type,working=filterDraft||state;
   if(!viewFilterKeys[currentView].includes(key)){evt.target.value=working[key];return;}
   if(key==='opportunityType'&&!(currentView==='advisors'?['','RA','MSc','MPhil','PhD']:['','MSc','MPhil','PhD']).includes(evt.target.value)){evt.target.value=working[key];return;}

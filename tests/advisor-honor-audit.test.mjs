@@ -30,3 +30,39 @@ test('resolved, unpublished, and twice-blocked reviews are visibly separate; ori
  assert.match(renderHonorSection('tongji-fan-rui'),/国家优秀青年科学基金获得者/);
  assert.match(renderHonorSection('zju-cao-yanlong'),/核验来源/);
 });
+
+import {honorMatches,honorMatchText} from '../assets/advisor-honors.js';
+import {browseHonorAdvisors,groupAdvisorResults} from '../assets/advisor-cards.js';
+test('honor filter distinguishes explicit funding scope, uncertain text and audit state',()=>{
+ const count=k=>catalog.advisors.filter(a=>honorMatches(a.id,k)).length;
+ assert.equal(count('verified_titles'),1361);
+ assert.equal(count('reviewed_no_public_evidence'),186);
+ assert.equal(count('blocked_needs_retry'),4);
+ assert.equal(count('unreviewed'),0);
+ for(const id of ['sysu-linliang','scut-cong-yang','bit-shi-qing'])assert(honorMatches(id,'jieqing'),id);
+ assert(!honorMatches('nankai-zhang-xuebo','jieqing'));
+ assert(honorMatches('nankai-zhang-xuebo','jieqing_text'));
+ assert(honorMatches('nankai-zhang-xuebo','regional'));
+ assert(honorMatches('sdu-wangchaoqun','overseas'));
+ assert(!honorMatches('sdu-wangchaoqun','youqing'));
+ assert(honorMatches('tongji-tianye','youqing'));
+ assert(honorMatches('bit-shi-qing','youqing'));
+ for(const id of ['bit-li-shi-lei','cau-su-wenhao','seu-qi-lei'])assert(!honorMatches(id,'jieqing'),id);
+ for(const id of ['hit-loveoccult','bnu-si-bailu','tongji-zhang-junqi','pku-yang-yaodong'])assert(!honorMatches(id,'youqing'),id);
+ for(const id of ['hnu-yinhuan','sdu-renzhongjing','pku-chu-mengyu','hkust-yajing-shen'])assert(!honorMatches(id,'overseas'),id);
+ assert(honorMatches('sdu-yuanxianfeng','institutional'));
+ assert(honorMatches('sysu-linliang','fellowship'));
+ assert(!honorMatches('bit-liu-xiaoming','fellowship'));
+ assert.equal(honorMatchText('sysu-linliang','jieqing').length,1);
+ assert.match(honorMatchText('sysu-linliang','jieqing')[0],/杰青/);
+ assert(!honorMatches('zju-gan-chunbiao','verified_titles'));
+});
+test('honor filter intersects school and all previous filters and group count agrees with mobile draft',()=>{
+ const target=catalog.advisors.find(a=>a.id==='sdu-wangchaoqun');
+ const filters={institution:target.institution,honor:'overseas'};
+ const rows=browseHonorAdvisors(catalog,filters);
+ assert(rows.some(a=>a.id===target.id));
+ assert(rows.every(a=>a.institution===filters.institution&&honorMatches(a.id,filters.honor)));
+ assert.deepEqual(groupAdvisorResults(catalog,filters).map(g=>g.advisor.id),rows.map(a=>a.id));
+ assert.equal(browseHonorAdvisors(catalog,{...filters,query:'nonmatching_random_query_xyz'}).length,0);
+});

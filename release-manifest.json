@@ -62,8 +62,8 @@
     },
     {
       "path": "assets/advisor-cards.js",
-      "bytes": 7868,
-      "sha256": "ec9bbfdbc41024d6de2c266a6db1c05b5ba3fad566e5a950b69ae5f06953d263"
+      "bytes": 8132,
+      "sha256": "35bb12c15bf5627aef12f98dbbd0c26345294e70fabb0b337cd47f79524fde1c"
     },
     {
       "path": "assets/advisor-honor-audit-01.js",
@@ -172,8 +172,8 @@
     },
     {
       "path": "assets/advisor-honors.js",
-      "bytes": 9937,
-      "sha256": "611affb91fc272cabab622c219b20e45e51c90396fdf2d2ee30fb2f68b429581"
+      "bytes": 16075,
+      "sha256": "b917eedf65caf8b57d2f8ed0b87577e0f0ae06e6c486c14dada4a5b0da813068"
     },
     {
       "path": "assets/advisor-priorities.js",
@@ -197,8 +197,8 @@
     },
     {
       "path": "assets/app.js",
-      "bytes": 78283,
-      "sha256": "158a336c72c6306766eec40478980592a06aebe1f7392b64ed564ec378bb7f16"
+      "bytes": 78578,
+      "sha256": "61a7e78897797d541cfffa1b1dcdd9943281a7cba82bd2ce6ee1f4afb2edb8be"
     },
     {
       "path": "assets/appointments.js",
@@ -947,8 +947,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 12598,
-      "sha256": "a578106c9b8209be31348cce3e9d7a795faee84c9094cc897921778ef98d5cf4"
+      "bytes": 14231,
+      "sha256": "09a06c7fe64ab5cc50375d904b65859a5ac988a88a3f52ea7ed0dbaa25f3babb"
     },
     {
       "path": "package-lock.json",
@@ -977,8 +977,8 @@
     },
     {
       "path": "tests/active-filters.test.mjs",
-      "bytes": 17122,
-      "sha256": "c2bf82ea6da9cd28fbd9e0c0c00c740d970f9b5d0f844e2d7af3517d69fc89cb"
+      "bytes": 17757,
+      "sha256": "c8ca7b14a3e9c5c6c7fdc8e9698ccd2c5b52dfc34f757380dceb2b56663fae19"
     },
     {
       "path": "tests/advisor-additions-baseline.mjs",
@@ -1002,8 +1002,8 @@
     },
     {
       "path": "tests/advisor-honor-audit.test.mjs",
-      "bytes": 1917,
-      "sha256": "12b121bff9be8c5f86b3c9cb1ad266a42d47fff243705e5f148516544cb1e3d8"
+      "bytes": 4284,
+      "sha256": "0cc90c61926f3347a44cc2ff83ac37fc3685f2309fecf9c18444cb7dd2e38bb7"
     },
     {
       "path": "tests/advisor-honors.test.mjs",

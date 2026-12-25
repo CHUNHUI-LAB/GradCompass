@@ -1,4 +1,4 @@
-import {renderHonorBadges} from './advisor-honors.js?v=611affb91fc2';
+import {renderHonorBadges,honorMatches,renderHonorFilterEvidence} from './advisor-honors.js?v=b917eedf65ca';
 import {recruitmentPriority,intakeLabels} from './recruitment-priorities.js?v=8c0cdac2b87f';
 import {browseAdvisors,filterOpportunities,escapeHTML,readerText,safeUrl,institutionLabel,rankOf,rankLabels,themesFor,textValue} from './core.js?v=42caab1d2fdc';
 import {profileSummary} from './profiles.js?v=d76b3070e3e9';
@@ -12,8 +12,9 @@ const profileFor=(profiles,id)=>profiles?.get?.(id)||profiles?.[id];
 
 // Group the existing discovery result, without deriving opportunities from routeIds.
 // The same advisor can have several projects of one degree or several distinct jobs.
+export function browseHonorAdvisors(catalog,filters={}){return browseAdvisors(catalog,filters).filter(advisor=>honorMatches(advisor.id,filters.honor));}
 export function groupAdvisorResults(catalog,filters={}){
-  const groups=browseAdvisors(catalog,filters).map(advisor=>({advisor,opportunities:[]}));
+  const groups=browseHonorAdvisors(catalog,filters).map(advisor=>({advisor,opportunities:[]}));
   const byAdvisor=new Map(groups.map(group=>[group.advisor.id,group]));
   for(const opportunity of filterOpportunities(catalog,filters)){
     byAdvisor.get(opportunity.advisorId)?.opportunities.push(opportunity);
@@ -66,7 +67,7 @@ function opportunityGroups(rows,advisor,catalog,compareIds){
   }).join('');
 }
 
-export function renderAdvisorCard(group,{catalog,profiles=catalog.advisorProfiles,profileState='loading',compareIds=[]}={}){
+export function renderAdvisorCard(group,{catalog,profiles=catalog.advisorProfiles,profileState='loading',compareIds=[],honorFilter=''}={}){
   const {advisor,opportunities}=group,profile=profileFor(profiles,advisor.id);
   const appointment=appointmentMarkup(advisor,profile),intake=recruitmentPriority(advisor);
   const intakeBadge=intake==='unknown'?'':`<span class="badge recruitment-${intake}" data-intake-status="${intake}">${e(intakeLabels[intake])}</span>`;
@@ -77,5 +78,5 @@ export function renderAdvisorCard(group,{catalog,profiles=catalog.advisorProfile
   const opportunitiesMarkup=rows.length?
     opportunityGroups(first,advisor,catalog,compareIds)+(more.length?`<details class="opportunity-more" data-disclosure-key="${e(advisor.id)}:opportunities"><summary>展开其余 ${more.length} 条记录</summary>${opportunityGroups(more,advisor,catalog,compareIds)}</details>`:''):
     '<div class="advisor-research-note"><span class="opportunity-group-title">研究资料</span><p>当前筛选下暂无已核实学位关联或 RA 岗位。项目关联为待核或参考，不表示导师不招生。</p></div>';
-  return `<article class="advisor-card" data-advisor-id="${e(advisor.id)}" data-result-key="${e(advisor.id)}" data-profile-state="${profile?'ready':e(profileState)}"><div class="advisor-main"><div class="identity-line"><h3><button type="button" class="name-button" data-detail="${e(advisor.id)}" aria-label="查看${e(advisor.name)}的导师研究档案">${e(advisor.name)}${advisor.nameZh&&advisor.nameZh!==advisor.name?` <span class="name-zh">${e(advisor.nameZh)}</span>`:''}</button></h3>${appointment.badges}${intakeBadge}</div><div class="institution-line"><strong>${e(institutionLabel(advisor.institution))}</strong>${advisor.department?` · ${e(advisor.department)}`:''}</div><p class="small-note advisor-rank">${e(rankLabels[rankOf(advisor)])} · 原职衔：${e(advisor.position||'未记录')}</p>${appointment.date}${renderHonorBadges(advisor.id)}<p class="summary">${e(profileSummary(profile,advisor.summary))}</p>${profileMessage?`<p class="profile-state small-note">${e(profileMessage)}</p>`:''}<div class="tags">${tags.map(tag=>`<span class="tag">${e(tag.replaceAll('_',' '))}</span>`).join('')}</div><div class="advisor-primary-actions"><button type="button" class="detail-button" data-detail="${e(advisor.id)}" aria-label="查看${e(advisor.name)}的研究与证据">查看导师详情 <span aria-hidden="true">→</span></button>${originalLink(advisor.profileUrl,'原始主页 ↗')}</div></div><div class="advisor-opportunities">${opportunitiesMarkup}</div></article>`;
+  return `<article class="advisor-card" data-advisor-id="${e(advisor.id)}" data-result-key="${e(advisor.id)}" data-profile-state="${profile?'ready':e(profileState)}"><div class="advisor-main"><div class="identity-line"><h3><button type="button" class="name-button" data-detail="${e(advisor.id)}" aria-label="查看${e(advisor.name)}的导师研究档案">${e(advisor.name)}${advisor.nameZh&&advisor.nameZh!==advisor.name?` <span class="name-zh">${e(advisor.nameZh)}</span>`:''}</button></h3>${appointment.badges}${intakeBadge}</div><div class="institution-line"><strong>${e(institutionLabel(advisor.institution))}</strong>${advisor.department?` · ${e(advisor.department)}`:''}</div><p class="small-note advisor-rank">${e(rankLabels[rankOf(advisor)])} · 原职衔：${e(advisor.position||'未记录')}</p>${appointment.date}${renderHonorBadges(advisor.id)}${renderHonorFilterEvidence(advisor.id,honorFilter)}<p class="summary">${e(profileSummary(profile,advisor.summary))}</p>${profileMessage?`<p class="profile-state small-note">${e(profileMessage)}</p>`:''}<div class="tags">${tags.map(tag=>`<span class="tag">${e(tag.replaceAll('_',' '))}</span>`).join('')}</div><div class="advisor-primary-actions"><button type="button" class="detail-button" data-detail="${e(advisor.id)}" aria-label="查看${e(advisor.name)}的研究与证据">查看导师详情 <span aria-hidden="true">→</span></button>${originalLink(advisor.profileUrl,'原始主页 ↗')}</div></div><div class="advisor-opportunities">${opportunitiesMarkup}</div></article>`;
 }

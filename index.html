@@ -9,7 +9,7 @@
 <title>GradCompass · 找导师与项目</title>
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 <link rel="stylesheet" href="./assets/style.css?v=8195f130379d">
-<script type="module" src="./assets/app.js?v=158a336c72c6"></script>
+<script type="module" src="./assets/app.js?v=61a7e7889779"></script>
 </head>
 <body>
 <a class="skip-link" href="#results">跳到结果</a>
@@ -54,6 +54,9 @@
       <label id="institution-filter-label">学校<select id="institution-filter"><option value="">全部学校</option></select></label>
       <label id="topic-filter-label">研究方向<select id="topic-filter"><option value="">全部研究方向</option></select></label>
       <label id="opportunity-filter-label"><span id="opportunity-filter-name">申请类型</span><select id="opportunity-filter"><option value="">全部申请类型</option><option value="RA">RA · 研究助理</option><option value="MSc">MSc · 硕士项目</option><option value="MPhil">MPhil · 研究型硕士</option><option value="PhD">PhD · 博士</option></select></label>
+
+      <label id="honor-filter-label">人才称号／学术荣誉<select id="honor-filter"><option value="">全部人才与荣誉</option><optgroup label="明确称号"><option value="academicians">中国两院院士</option><option value="jieqing">国家杰青／青A（明确表述）</option><option value="youqing">国家优青／青B（未注明海外）</option><option value="overseas">海外优青（明确表述）</option><option value="changjiang">长江学者</option><option value="national_youth">国家级青年人才相关</option><option value="national_leader">国家级领军人才相关</option><option value="youth_support">中国科协青年人才托举</option><option value="regional">省市级人才相关</option><option value="institutional">校级人才相关</option><option value="fellowship">学会会士／Fellow</option></optgroup><optgroup label="补充关键词"><option value="jieqing_text">杰青相关（含地方／级别未明）</option><option value="youqing_text">优青相关（含地方／级别未明）</option></optgroup><optgroup label="核查状态"><option value="verified_titles">已核到公开人才／荣誉</option><option value="reviewed_no_public_evidence">未核到明确公开证据</option><option value="blocked_needs_retry">证据受限，待核</option><option value="unreviewed">尚未专项核查</option></optgroup></select></label>
+      <p id="honor-filter-note" class="small-note">基于公开称号原文，明确国家级与地方级分开；关键词筛选可能遗漏别称，请结合详情核对。无证据不等于无称号，不代表招生名额。</p>
 
 <a href="#results" class="find-results" data-find-results>查看筛选结果 <span aria-hidden="true">→</span></a>
       <details class="advanced-filters"><summary>导师职级、入职与招生信息</summary><div class="advanced-filter-grid">      <p id="opportunity-filter-note" class="small-note">MSc、MPhil、PhD 是学位；RA 是研究助理工作岗位</p>      <label id="rank-filter-label">导师职级<select id="rank-filter"><option value="">全部职级</option><option value="professor">教授 · Professor</option><option value="associate">副教授 · Associate Professor</option><option value="assistant">助理教授 · Assistant Professor</option><option value="research">研究系列 · Research</option><option value="other">其他职衔</option><option value="unknown">职级待核实</option></select></label>

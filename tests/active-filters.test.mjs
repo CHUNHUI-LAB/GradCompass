@@ -146,3 +146,12 @@ test('Chinese composition keeps committed results until compositionend and does 
  input.listeners.compositionend({target:input});await new Promise(resolve=>setTimeout(resolve,160));
  assert.equal(el('#result-count').textContent,'0 位导师 · 0 条已核实学位关联 · 0 个 RA 岗位');assert.equal(document.activeElement,input);reset();
 });
+
+test('honor filter is visible for advisors, included in chips, removable and retains per-view state',()=>{
+ view('advisors');reset();assert(!el('#honor-filter-label').hidden);
+ change('honor','overseas');assert(chip('honor').textContent.includes('海外优青'));
+ assert.equal(el('#result-count').textContent,'0 位导师 · 0 条已核实学位关联 · 0 个 RA 岗位');
+ view('routes');assert(el('#honor-filter-label').hidden);assert(!chip('honor'));
+ view('advisors');assert.equal(el('#honor-filter').value,'overseas');assert(chip('honor'));
+ remove('honor');assert.equal(el('#honor-filter').value,'');assert(row().hidden);
+});
