@@ -46,6 +46,18 @@ def freeze_module(name,active=()):
     visited.add(name)
 freeze_module('assets/app.js')
 freeze_module('assets/affiliations.js')
+watch=root/'assets/young-pi.js'
+watch_name='young-pi-watch-20261230.json'
+watch_text,count=re.subn(r'(?<=/)' + re.escape(watch_name) + r"(?:\?v=[0-9a-f]+)?(?=')", watch_name+'?v='+version('observations/'+watch_name),watch.read_text())
+if count!=1:raise SystemExit('Expected exactly one versioned young-PI dataset')
+watch.write_text(watch_text)
+watch_page=root/'young-pi.html'
+watch_html=watch_page.read_text()
+for attr,name in [('src','young-pi.js'),('href','young-pi.css')]:
+    watch_html,count=re.subn(attr+r'="\./assets/'+re.escape(name)+r'(?:\?v=[0-9a-f]+)?"',attr+'="./assets/'+name+'?v='+version('assets/'+name)+'"',watch_html)
+    if count!=1:raise SystemExit('Expected exactly one versioned young-PI entry: '+name)
+watch_page.write_text(watch_html)
+
 affiliations=root/'affiliations.html'
 affiliations_html=affiliations.read_text()
 for attr,name in [('src','affiliations.js'),('href','affiliations.css')]:
@@ -151,6 +163,7 @@ files.extend(['audits/sdu-yuanxianfeng-20261127.md', 'tests/fixtures/evidence/sd
 files.extend(['assets/advisor-honors.js','tests/advisor-honors.test.mjs','audits/advisor-honors-20261223.md','assets/advisor-honor-audit.js','tests/advisor-honor-audit.test.mjs','audits/advisor-honors-20261224.md'])
 files.extend('assets/advisor-honor-audit-%02d.js'%i for i in range(1,21))
 files.append('tests/fixtures/history/historical-source-fs-4653bbd.mjs')
+files.extend(['young-pi.html','assets/young-pi.js','assets/young-pi.css','observations/young-pi-watch-20261230.json','tests/young-pi-watch.test.mjs'])
 profile_sources=set()
 def collect_sources(value):
     if isinstance(value,list):

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青年 PI 与 2028 博士观察 · GradCompass</title>
+<meta name="description" content="机器人方向青年导师、博士招生和未来 PI 的分层观察目录。">
+<link rel="icon" href="./assets/favicon.svg">
+<link rel="stylesheet" href="./assets/young-pi.css?v=4b3fcea99e6d">
+<script type="module" src="./assets/young-pi.js?v=e27099d3e24b"></script>
+</head>
+<body>
+<main>
+<nav><a href="./index.html">← GradCompass 找导师</a><a href="./affiliations.html">导师归属核验</a></nav>
+<header><p class="eyebrow">ROBOTICS · ADMISSION WATCH</p><h1>青年 PI 与 2028 博士观察</h1><p>优先关注机器人感知、SLAM、操作、控制、具身智能与机器人学习。把新聘教师、新博导、博士后观察和明确招生分开，不将研究匹配误作招生承诺。</p></header>
+<section class="overview" id="overview" aria-label="本版统计"><p>正在读取观察名单…</p></section>
+<p class="notice">观察名单独立于主导师目录。本页不保证独立博导资格、个人首届、普通博士路线、余位或录取。交叉方向单独标注；博士后不是可申请导师。公开招生信息以校方和个人最新公告为准。</p>
+<section class="filters" aria-label="筛选">
+<label class="search">搜索姓名、学校、团队、成果<input id="query" type="search" placeholder="如 SLAM、T-RO、南大、胡斌斌"></label>
+<label>地区<select id="region"><option value="">全部地区</option><option value="mainland">大陆 985</option><option value="hongkong">香港</option></select></label>
+<label>学校<select id="school"><option value="">全部学校</option></select></label>
+<label>招生证据<select id="intake"><option value="">全部状态</option></select></label>
+<label>身份<select id="role"><option value="">全部身份</option></select></label>
+<label>研究范围<select id="scope"><option value="">全部方向</option><option value="robotics">机器人方向观察</option><option value="cross">交叉／转向关注</option></select></label>
+<label>原目录<select id="catalog"><option value="">全部记录</option><option value="existing">已有目录记录</option><option value="outside">原目录未收录</option></select></label>
+<div class="actions"><button id="reset" type="button">清空筛选</button><button id="export" type="button" disabled>导出当前筛选 CSV</button></div>
+</section>
+<div class="result-bar"><p id="count" role="status">正在加载</p><a href="./observations/young-pi-watch-20261230.json">原始资料 JSON</a></div>
+<section id="results" class="grid" aria-label="导师与观察对象"></section>
+<footer>GradCompass · 2026-12-30 观察批次。所有个人余位和 2028 正式申请条件须另核。</footer>
+</main>
+</body>
+</html>

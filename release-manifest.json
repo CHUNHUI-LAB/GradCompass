@@ -42,8 +42,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 104773,
-      "sha256": "f3638cff185b3e822b4747f55cc4fe7e527e15d7725a8aaf0369595e32b68b06"
+      "bytes": 105423,
+      "sha256": "60836c74cbb9caa0cb5d49aa8c88ff4285c938728cf0eabb07f4676c363ed62b"
     },
     {
       "path": "REDESIGN.md",
@@ -52,8 +52,8 @@
     },
     {
       "path": "REPO-MAP.md",
-      "bytes": 21839,
-      "sha256": "38e2a47b035b7f6a0aa7e3e5c56a9aa4b7dc33982dc857e896abd46e3a2d578b"
+      "bytes": 22183,
+      "sha256": "f0768693f349ef81124ec3ffcf714ae7f449b923d92519cf92cb09e84665d153"
     },
     {
       "path": "affiliations.html",
@@ -284,6 +284,16 @@
       "path": "assets/team-recruitment.js",
       "bytes": 5060,
       "sha256": "d683cf4f00eb0798b5d6d94165e74c3e59a01fca690dccf695b73137d6113d49"
+    },
+    {
+      "path": "assets/young-pi.css",
+      "bytes": 2848,
+      "sha256": "4b3fcea99e6d32a787bea553d952621e1a7bfa66b8a15444ee9fc39ef3e81b6f"
+    },
+    {
+      "path": "assets/young-pi.js",
+      "bytes": 6259,
+      "sha256": "e27099d3e24b5c2c31bf26a5a5873ed9ead1275903566b3fadf7f2324a6c7566"
     },
     {
       "path": "audits/985-bit-20261105.json",
@@ -947,8 +957,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 14231,
-      "sha256": "09a06c7fe64ab5cc50375d904b65859a5ac988a88a3f52ea7ed0dbaa25f3babb"
+      "bytes": 14318,
+      "sha256": "90848276cc0df74651f005c57e949ff4d0b0ad43de9ba308ae1b2754ca575287"
+    },
+    {
+      "path": "observations/young-pi-watch-20261230.json",
+      "bytes": 166330,
+      "sha256": "166b84d7eb39e24a1f9a66aac3982cc9a360863687cd150eed44743deabfedc5"
     },
     {
       "path": "package-lock.json",
@@ -967,8 +982,8 @@
     },
     {
       "path": "scripts/freeze.py",
-      "bytes": 24579,
-      "sha256": "713d232bc7ec5059d3d146513ef9165968dae30c0fc08612864005c321f9d92d"
+      "bytes": 25489,
+      "sha256": "f7bd5f2c299974cf52453942fe0d38f9dbe775ac6d09a985c723ca115d20784a"
     },
     {
       "path": "scripts/public-counts.mjs",
@@ -2346,9 +2361,19 @@
       "sha256": "8d8a4b9e863e5dd69e751e35d4152d930d8344a9c944fe267747a6b41d9661ce"
     },
     {
+      "path": "tests/young-pi-watch.test.mjs",
+      "bytes": 2474,
+      "sha256": "4c9f65059594a1d98efed7a17823724fa69a62f96c979ee74bf48ef0a9422984"
+    },
+    {
       "path": "tests/zju-expansion.test.mjs",
       "bytes": 2527,
       "sha256": "4b62951db17344a58299f4730e95c4e4411598a77c3bfbcf031d5beea4e130c7"
+    },
+    {
+      "path": "young-pi.html",
+      "bytes": 2906,
+      "sha256": "a026f580829bdc7a3fccbc912c16a1b354ee8e8cd488c922bad7c1e83f594db2"
     }
   ],
   "qaMetadataScope": "Hashes identify this content snapshot. Automated test counters do not establish deployment or browser acceptance.",

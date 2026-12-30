@@ -172,3 +172,7 @@
 日期可含`startDate`、`startTime`、`applicantScope`、`applicationDateKind`、`dateVerification`，空截止仍为空。`metadata.deadlineAsOf`只决定日历分组基准，不覆盖全目录核验日期或任职窗口。关键词匹配日期记录，不能因关联的历史方向项目未写2027而把新2027日期过滤掉。
 
 港中深AI的当前截止更正同步到两个学位项目、项目简介、材料日期和日历；旧观察、源对象、资格与原核验日期保留。第12份`tests/fixtures/evidence/phd-application-dates-2027-20261026.json`逐项记录53个精确变更，历史测试按各自登记截止点回放，生产数据仍由全部12份收据核对。
+
+## 青年 PI 观察独立发布层（2026-12-30）
+- `young-pi.html`、`assets/young-pi.js`、`assets/young-pi.css`：筛选/导出入口。
+- `observations/young-pi-watch-20261230.json`：公开专业信息与来源，独立观察数据；`advisorId` 仅按精确身份关联既有目录。不得将观察记录直接写作已验证招生。
