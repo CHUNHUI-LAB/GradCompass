@@ -43,7 +43,7 @@
     {
       "path": "README.md",
       "bytes": 105423,
-      "sha256": "60836c74cbb9caa0cb5d49aa8c88ff4285c938728cf0eabb07f4676c363ed62b"
+      "sha256": "8933aef79c88eb6f1e0f6ead4cd4b57b12aa10b0d1d665d393e84112492875e4"
     },
     {
       "path": "REDESIGN.md",
@@ -292,8 +292,8 @@
     },
     {
       "path": "assets/young-pi.js",
-      "bytes": 6259,
-      "sha256": "e27099d3e24b5c2c31bf26a5a5873ed9ead1275903566b3fadf7f2324a6c7566"
+      "bytes": 6403,
+      "sha256": "9c6fabdf47d63e1fc47f7b6eaac062668b008f513b57b2e705eb2c42bd2d7748"
     },
     {
       "path": "audits/985-bit-20261105.json",
@@ -962,8 +962,8 @@
     },
     {
       "path": "observations/young-pi-watch-20261230.json",
-      "bytes": 166330,
-      "sha256": "166b84d7eb39e24a1f9a66aac3982cc9a360863687cd150eed44743deabfedc5"
+      "bytes": 167817,
+      "sha256": "e7a04fe76934633eabc7f089d3a4373ecfe5aa7c88475a1c62d584feeb7ceb3e"
     },
     {
       "path": "package-lock.json",
@@ -2362,8 +2362,8 @@
     },
     {
       "path": "tests/young-pi-watch.test.mjs",
-      "bytes": 2474,
-      "sha256": "4c9f65059594a1d98efed7a17823724fa69a62f96c979ee74bf48ef0a9422984"
+      "bytes": 2932,
+      "sha256": "fefdfae7b8e5acb78a63bc629727b65bceab44bbf593ea8720193ef13704b030"
     },
     {
       "path": "tests/zju-expansion.test.mjs",
@@ -2373,7 +2373,7 @@
     {
       "path": "young-pi.html",
       "bytes": 2906,
-      "sha256": "a026f580829bdc7a3fccbc912c16a1b354ee8e8cd488c922bad7c1e83f594db2"
+      "sha256": "9769a92c7fa1c4cf119dba667614765ea0520f0cc8266d675fd5cec5f557a006"
     }
   ],
   "qaMetadataScope": "Hashes identify this content snapshot. Automated test counters do not establish deployment or browser acceptance.",

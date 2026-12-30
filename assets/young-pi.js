@@ -1,4 +1,4 @@
-const dataUrl = new URL('../observations/young-pi-watch-20261230.json?v=166b84d7eb39', import.meta.url);
+const dataUrl = new URL('../observations/young-pi-watch-20261230.json?v=e7a04fe76934', import.meta.url);
 const labels = {
   intake: {fall:'明确 2028 秋博士招募',cohort:'2028 级／年线索，秋季或路线待核',joint:'2028 联合项目（非个人名额）',ambiguous:'跨年表述，28 秋待核',spring:'2028 春季（非秋季）',previous:'既往周期／非 28 线索',unknown:'暂无明确 2028 秋'},
   role: {doctoral_title:'公开博导头衔（年度资格另核）',doctor_recruitment:'博士招募／联合导师线索',masters:'硕导（博士资格待核）',faculty_or_research:'教师／科研人员（资格待核）',postdoc:'博士后／未来 PI 观察'},
@@ -27,7 +27,7 @@ function card(r){
  const tags=make('div',undefined,'tags');
  tags.append(make('span',labels.intake[r.intakeStatus],'tag '+r.intakeStatus),make('span',labels.role[r.roleStatus],'tag'),make('span',labels.scope[r.scope],'tag'),make('span',labels.catalog[r.catalogStatus],'tag'));node.append(tags);
  const dl=make('dl');pair(dl,'研究方向',r.direction);pair(dl,'代表作／证据',r.researchEvidence);pair(dl,'任职／时间',r.career);pair(dl,'招生线索',r.intakeEvidence);pair(dl,'团队',r.team);pair(dl,'首届博士边界',r.firstCohort);node.append(dl);
- const links=make('div',undefined,'links');links.append(link('身份／招生来源 ↗',r.source));if(r.researchSource)links.append(link('补充证据 ↗',r.researchSource));if(r.advisorId)links.append(link('原目录档案 →','./index.html#advisors/summary/advisor/'+encodeURIComponent(r.advisorId)));node.append(links);
+ const links=make('div',undefined,'links');links.append(link('身份／招生来源 ↗',r.source));if(r.researchSource)links.append(link('补充证据 ↗',r.researchSource));if(r.facultySource)links.append(link('学院主页 ↗',r.facultySource));if(r.paperSource)links.append(link('论文项目 ↗',r.paperSource));if(r.advisorId)links.append(link('原目录档案 →','./index.html#advisors/summary/advisor/'+encodeURIComponent(r.advisorId)));node.append(links);
  return node;
 }
 function render(){
